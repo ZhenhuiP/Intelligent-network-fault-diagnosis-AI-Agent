@@ -1,0 +1,99 @@
+2026-02-28 14:49:20,890 | app | INFO | 系统启动
+2026-02-28 14:49:38,905 | app | INFO | 开始诊断: 我连不上网了
+2026-02-28 14:49:39,055 | app | INFO | Agent 初始化成功，模型: qwen-turbo，工具数: 7
+2026-02-28 14:49:39,133 | app | ERROR | 诊断异常: request_id: 88259fdf-e10a-4c04-abdf-aada12a74e18 
+ status_code: 401 
+ code: InvalidApiKey 
+ message: Invalid API-key provided.
+Traceback (most recent call last):
+  File "/root/autodl-tmp/网络故障智能诊断系统/agent/network_agent.py", line 87, in run_diagnosis
+    result = agent.invoke({
+             ^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/langgraph/pregel/main.py", line 3094, in invoke
+    for chunk in self.stream(
+  File "/root/miniconda3/lib/python3.12/site-packages/langgraph/pregel/main.py", line 2669, in stream
+    for _ in runner.tick(
+  File "/root/miniconda3/lib/python3.12/site-packages/langgraph/pregel/_runner.py", line 167, in tick
+    run_with_retry(
+  File "/root/miniconda3/lib/python3.12/site-packages/langgraph/pregel/_retry.py", line 71, in run_with_retry
+    return task.proc.invoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/langgraph/_internal/_runnable.py", line 656, in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/langgraph/_internal/_runnable.py", line 393, in invoke
+    ret = context.run(self.func, *args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/langgraph/prebuilt/chat_agent_executor.py", line 679, in call_model
+    response = cast(AIMessage, static_model.invoke(model_input, config))  # type: ignore[union-attr]
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/langchain_core/runnables/base.py", line 3157, in invoke
+    input_ = context.run(step.invoke, input_, config)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/langchain_core/runnables/base.py", line 5695, in invoke
+    return self.bound.invoke(
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/langchain_core/language_models/chat_models.py", line 402, in invoke
+    self.generate_prompt(
+  File "/root/miniconda3/lib/python3.12/site-packages/langchain_core/language_models/chat_models.py", line 1123, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/langchain_core/language_models/chat_models.py", line 933, in generate
+    self._generate_with_cache(
+  File "/root/miniconda3/lib/python3.12/site-packages/langchain_core/language_models/chat_models.py", line 1235, in _generate_with_cache
+    result = self._generate(
+             ^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/langchain_community/chat_models/tongyi.py", line 669, in _generate
+    resp = self.completion_with_retry(**params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/langchain_community/chat_models/tongyi.py", line 540, in completion_with_retry
+    return _completion_with_retry(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/tenacity/__init__.py", line 331, in wrapped_f
+    return copy(f, *args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/tenacity/__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/tenacity/__init__.py", line 371, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/tenacity/__init__.py", line 393, in <lambda>
+    self._add_action_func(lambda rs: rs.outcome.result())
+                                     ^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/root/miniconda3/lib/python3.12/site-packages/tenacity/__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/langchain_community/chat_models/tongyi.py", line 538, in _completion_with_retry
+    return check_response(resp)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/langchain_community/llms/tongyi.py", line 61, in check_response
+    raise ValueError(
+ValueError: request_id: 88259fdf-e10a-4c04-abdf-aada12a74e18 
+ status_code: 401 
+ code: InvalidApiKey 
+ message: Invalid API-key provided.
+During task with name 'agent' and id 'a9a7a411-4b16-53b6-e394-d10f2aa815ed'
+
+2026-02-28 14:59:36,078 | app | INFO | 系统启动
+2026-02-28 14:59:58,150 | app | INFO | 开始诊断: 我连不上网
+2026-02-28 14:59:58,300 | app | INFO | Agent 初始化成功，模型: qwen-turbo，工具数: 7
+2026-02-28 15:00:00,389 | app | INFO | 诊断完成，结果长度: 196 字符
+2026-02-28 15:00:23,074 | app | INFO | 开始诊断: 192.168.1.1
+2026-02-28 15:00:23,099 | app | INFO | Agent 初始化成功，模型: qwen-turbo，工具数: 7
+2026-02-28 15:00:23,867 | app | INFO | 执行Ping: 192.168.1.1
+2026-02-28 15:00:45,230 | app | INFO | 诊断完成，结果长度: 981 字符
+2026-02-28 15:01:56,958 | app | INFO | 开始诊断: 我能脸上wifi，但是上不了网
+2026-02-28 15:01:57,006 | app | INFO | Agent 初始化成功，模型: qwen-turbo，工具数: 7
+2026-02-28 15:02:02,173 | app | INFO | 执行Ping: www.baidu.com
+2026-02-28 15:02:02,179 | app | INFO | DNS解析: www.baidu.com
+2026-02-28 15:02:02,180 | app | INFO | 检查网络接口: 全部
+2026-02-28 15:02:02,183 | app | INFO | 批量扫描: www.baidu.com -> [80, 443]
+2026-02-28 15:02:02,187 | app | INFO | 带宽监控: 接口=全部, 时长=5s
+2026-02-28 15:02:02,189 | app | INFO | 日志分析: keywords=network error timeout, time_range=1h
+2026-02-28 15:02:16,550 | app | INFO | 诊断完成，结果长度: 1156 字符

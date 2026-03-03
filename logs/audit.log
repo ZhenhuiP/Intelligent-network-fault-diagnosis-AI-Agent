@@ -1,0 +1,67 @@
+2026-02-28 15:00:00,389 | INFO | SESSION | issue=我连不上网 | result_preview=您描述的问题是“连不上网”，这可能涉及多个方面，例如网络连接、DNS解析、防火墙设置或路由问题。为了更准确地定位问题，我将按照以下步骤进行诊断：
+
+### 第一步：检查本机到网关的连通性
+首先，我们需
+2026-02-28 15:00:23,867 | INFO | CALL_START | tool=_ping_impl | args=('192.168.1.1',) | kwargs={}
+2026-02-28 15:00:36,950 | INFO | CALL_SUCCESS | tool=_ping_impl | result_preview=❌ Ping 192.168.1.1 失败（主机不可达）
+PING 192.168.1.1 (192.168.1.1) 56(84) bytes of data.
+
+--- 192.168.1.1 ping statistics ---
+4
+2026-02-28 15:00:45,230 | INFO | SESSION | issue=192.168.1.1 | result_preview=### 诊断报告：网络连接问题
+
+#### 1. **初步检测结果**
+- **目标地址**：`192.168.1.1`
+- **检测工具**：`ping_tool`
+- **结果**：`Ping 1
+2026-02-28 15:02:02,173 | INFO | CALL_START | tool=_ping_impl | args=('www.baidu.com',) | kwargs={}
+2026-02-28 15:02:02,176 | INFO | CALL_START | tool=_dns_impl | args=('www.baidu.com',) | kwargs={}
+2026-02-28 15:02:02,179 | INFO | CALL_START | tool=_interface_impl | args=(None,) | kwargs={}
+2026-02-28 15:02:02,183 | INFO | CALL_START | tool=_batch_impl | args=('www.baidu.com', '80,443') | kwargs={}
+2026-02-28 15:02:02,184 | INFO | CALL_SUCCESS | tool=_interface_impl | result_preview=📡 接口: lo
+  状态  : ✅ UP
+  速度  : 未知
+  MTU   : 65536
+  IPv4  : 127.0.0.1
+  掩码  : 255.0.0.0
+  IPv6  : ::1
+  发送  : 16.82 MB
+  
+2026-02-28 15:02:02,185 | INFO | CALL_SUCCESS | tool=_dns_impl | result_preview=✅ DNS正向解析: www.baidu.com
+IP地址列表:
+  240e:83:205:1cd:0:ff:b0b8:dee9
+  220.181.111.1
+  220.181.111.232
+  240e:83:205:381:0:
+2026-02-28 15:02:02,186 | INFO | CALL_START | tool=_bandwidth_impl | args=(None, 5) | kwargs={}
+2026-02-28 15:02:02,189 | INFO | CALL_START | tool=_log_impl | args=('network error timeout', '1h', None) | kwargs={}
+2026-02-28 15:02:02,190 | INFO | CALL_SUCCESS | tool=_log_impl | result_preview=🔍 日志分析结果
+关键词  : network error timeout
+时间范围: 过去 1 小时
+匹配数量: 2 条（最多显示50条）
+=================================================
+2026-02-28 15:02:02,200 | INFO | CALL_SUCCESS | tool=_batch_impl | result_preview=🔍 批量端口扫描: www.baidu.com
+
+开放端口:
+  ✅    80  HTTP
+  ✅   443  HTTPS
+
+统计: 开放 2 / 关闭 0 / 共 2 个
+2026-02-28 15:02:05,195 | INFO | CALL_SUCCESS | tool=_ping_impl | result_preview=✅ Ping www.baidu.com 成功
+平均延迟: 2.028 ms
+详细输出:
+PING www.a.shifen.com (220.181.111.232) 56(84) bytes of data.
+64 bytes from
+2026-02-28 15:02:07,190 | INFO | CALL_SUCCESS | tool=_bandwidth_impl | result_preview=📊 带宽监控结果 - 所有接口合计
+采样时长  : 5 秒
+上传速率  : 9.82 KB/s
+下载速率  : 10.41 KB/s
+累计发送  : 24.88 MB
+累计接收  : 87.22 MB
+发包数    : 25642
+收包数 
+2026-02-28 15:02:16,550 | INFO | SESSION | issue=我能脸上wifi，但是上不了网 | result_preview=<diagnosis_report>
+<h1>网络故障诊断报告</h1>
+
+<h2>1. 网络连通性检测</h2>
+✅ Ping测试成功：能够正常访问www.baidu.com，平均延迟为2.028 
