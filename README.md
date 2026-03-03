@@ -57,11 +57,11 @@ python main.py --query "无法访问 www.baidu.com"
 
 ## 安全特性
 
-- ✅ 输入验证（防命令注入）
+- ✅ 输入验证
 - ✅ 完整操作审计日志
 - ✅ 危险字符过滤
 - ✅ 禁止访问特定IP段
-- ✅ 国产模型（数据不出境）
+- ✅ 国产模型
 
 ## 项目结构
 
@@ -88,6 +88,7 @@ network_diagnosis/
 ├── requirements.txt
 └── README.md
 ```
+
 
 
 
